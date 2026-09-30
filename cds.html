@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome 4 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    body {
+      background-color: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      background-color: #1992d4;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .sidebar a:hover {
+      opacity: 0.8;
+    }
+
+    /* Top Bar Search Input */
+    .search-input {
+      background-color: #e2e8f0;
+      border: none;
+      height: 32px;
+      border-radius: 20px;
+    }
+
+    .search-input:focus {
+      background-color: #e2e8f0;
+      box-shadow: none;
+    }
+
+    /* Avatar Sizing */
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #facc15;
+    }
+
+    .avatar-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: #facc15;
+    }
+
+    /* Project Cards */
+    .project-card {
+      border-left: 8px solid #f59e0b !important;
+      border: none;
+      border-radius: 8px;
+    }
+
+    /* Sidebar Grid Logo Icon */
+    .grid-icon {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      width: 28px;
+      height: 28px;
+    }
+    .grid-icon div {
+      background-color: white;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+    
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="col-md-3 col-lg-2 sidebar p-3">
+      <!-- App Header / Logo -->
+      <div class="d-flex align-items-center gap-2 mb-4 fs-4 fw-bold">
+        <div class="grid-icon">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <span>Dashboard</span>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav class="d-flex flex-column gap-2 mb-5 fs-6">
+        <a href="#"><i class="fa fa-home fa-fw"></i> Home</a>
+        <a href="#"><i class="fa fa-id-card fa-fw"></i> Profile</a>
+        <a href="#"><i class="fa fa-comment fa-fw"></i> Messages</a>
+        <a href="#"><i class="fa fa-clock-o fa-fw"></i> History</a>
+        <a href="#"><i class="fa fa-tasks fa-fw"></i> Tasks</a>
+        <a href="#"><i class="fa fa-users fa-fw"></i> Communities</a>
+      </nav>
+
+      <!-- Secondary Navigation -->
+      <nav class="d-flex flex-column gap-2 fs-6">
+        <a href="#"><i class="fa fa-cog fa-fw"></i> Settings</a>
+        <a href="#"><i class="fa fa-question-circle fa-fw"></i> Support</a>
+        <a href="#"><i class="fa fa-shield fa-fw"></i> Privacy</a>
+      </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="col-md-9 col-lg-10 p-0">
+      
+      <!-- HEADER / TOP SECTION -->
+      <header class="bg-white px-4 py-3 shadow-sm mb-4">
+        
+        <!-- Top Row: Search & Profile -->
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div class="d-flex align-items-center flex-grow-1 me-4" style="max-width: 600px;">
+            <i class="fa fa-search text-dark me-3 fs-5"></i>
+            <input type="text" class="form-control search-input" placeholder="">
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <i class="fa fa-bell-o fs-5 text-dark cursor-pointer"></i>
+            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Morgan" class="avatar-sm" alt="User Avatar">
+            <span class="fw-bold text-dark">Morgan Oakley</span>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Greeting & Action Buttons -->
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Morgan" class="avatar-lg" alt="User Avatar">
+            <div>
+              <div class="small fw-semibold text-secondary">Hi there,</div>
+              <div class="fs-4 fw-bold text-dark">Morgan Oakley (@morgan)</div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary rounded-pill px-4 fw-semibold" style="background-color: #1992d4; border: none;">New</button>
+            <button class="btn btn-primary rounded-pill px-4 fw-semibold" style="background-color: #1992d4; border: none;">Upload</button>
+            <button class="btn btn-primary rounded-pill px-4 fw-semibold" style="background-color: #1992d4; border: none;">Share</button>
+          </div>
+        </div>
+
+      </header>
+
+      <!-- BODY GRID (Projects, Announcements, Trending) -->
+      <div class="container-fluid px-4">
+        <div class="row g-4">
+          
+          <!-- LEFT COLUMN: Your Projects (Grid of 6 Cards) -->
+          <section class="col-lg-8">
+            <h5 class="fw-bold mb-3 text-dark">Your Projects</h5>
+            
+            <div class="row g-3">
+              
+              <!-- Card 1 -->
+              <div class="col-md-6">
+                <div class="card project-card shadow-sm p-3 h-100">
+                  <h6 class="fw-bold text-dark mb-1">Super Cool Project</h6>
+                  <p class="text-secondary small mb-3">Sed tempus ut lacus ut scelerisque. Suspendisse potenti. Quisque semper, dui sem purus, dignissim ut sapien in, varius pellentesque lacus.</p>
+                  <div class="mt-auto text-end text-dark fs-5">
+                    <i class="fa fa-star-o me-2"></i>
+                    <i class="fa fa-eye me-2"></i>
+                    <i class="fa fa-code-fork"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="col-md-6">
+                <div class="card project-card shadow-sm p-3 h-100">
+                  <h6 class="fw-bold text-dark mb-1">Less Cool Project</h6>
+                  <p class="text-secondary small mb-3">Nullam condimentum tellus lacus, in accumsan elit maximus ac. Donec hendrerit sodales congue. Duis sem purus, dignissim ut sapien in, varius pellentesque lacus.</p>
+                  <div class="mt-auto text-end text-dark fs-5">
+                    <i class="fa fa-star-o me-2"></i>
+                    <i class="fa fa-eye me-2"></i>
+                    <i class="fa fa-code-fork"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="col-md-6">
+                <div class="card project-card shadow-sm p-3 h-100">
+                  <h6 class="fw-bold text-dark mb-1">Impossible App</h6>
+                  <p class="text-secondary small mb-3">In hac habitasse platea dictumst. Vivamus justo, cursus vitae metus vel, pharetra id.</p>
+                  <div class="mt-auto text-end text-dark fs-5">
+                    <i class="fa fa-star-o me-2"></i>
+                    <i class="fa fa-eye me-2"></i>
+                    <i class="fa fa-code-fork"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="col-md-6">
+                <div class="card project-card shadow-sm p-3 h-100">
+                  <h6 class="fw-bold text-dark mb-1">Easy Peasy App</h6>
+                  <p class="text-secondary small mb-3">Etiam cursus eros ac efficitur fringilla. Vestibulum dignissim urna eget accumsan aliquam. Quisque semper, dui sem purus, dignissim ut sapien in, varius pellentesque magna tincidunt.</p>
+                  <div class="mt-auto text-end text-dark fs-5">
+                    <i class="fa fa-star-o me-2"></i>
+                    <i class="fa fa-eye me-2"></i>
+                    <i class="fa fa-code-fork"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="col-md-6">
+                <div class="card project-card shadow-sm p-3 h-100">
+                  <h6 class="fw-bold text-dark mb-1">Ad Blocker</h6>
+                  <p class="text-secondary small mb-3">Quisque eget rutrum nisl. Nam augue justo, cursus vitae metus vel, pharetra hendrerit felis. Aliquam sed malesuada eros.</p>
+                  <div class="mt-auto text-end text-dark fs-5">
+                    <i class="fa fa-star-o me-2"></i>
+                    <i class="fa fa-eye me-2"></i>
+                    <i class="fa fa-code-fork"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 6 -->
+              <div class="col-md-6">
+                <div class="card project-card shadow-sm p-3 h-100">
+                  <h6 class="fw-bold text-dark mb-1">Money Maker</h6>
+                  <p class="text-secondary small mb-3">Praesent convallis, libero quis congue elementum, nunc ante faucibus sapien, ac scelerisque tortor purus sit amet ex. Pellentesque mollis nec sem vel aliquam.</p>
+                  <div class="mt-auto text-end text-dark fs-5">
+                    <i class="fa fa-star-o me-2"></i>
+                    <i class="fa fa-eye me-2"></i>
+                    <i class="fa fa-code-fork"></i>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- RIGHT COLUMN: Announcements & Trending -->
+          <section class="col-lg-4">
+            
+            <!-- Announcements -->
+            <div class="mb-4">
+              <h5 class="fw-bold mb-3 text-dark">Announcements</h5>
+              <div class="card border-0 shadow-sm p-3">
+                
+                <div>
+                  <div class="fw-bold text-dark small">Site Maintenance</div>
+                  <div class="text-secondary extra-small" style="font-size: 11px;">Vestibulum condimentum tellus lacus, in accumsan elit maximus ac. Donec hendrerit sodales congue...</div>
+                </div>
+
+                <hr class="my-2">
+
+                <div>
+                  <div class="fw-bold text-dark small">Community Share Day</div>
+                  <div class="text-secondary extra-small" style="font-size: 11px;">Nam vel lacus tincidunt, rutrum nulla eu, ornare libero. Aliquam dictum accumsan portitor...</div>
+                </div>
+
+                <hr class="my-2">
+
+                <div>
+                  <div class="fw-bold text-dark small">Updated Privacy Policy</div>
+                  <div class="text-secondary extra-small" style="font-size: 11px;">Phasellus efficitur nisi eget elit maximus, eget condimentum ante auctor. Cras fringilla sem in mattis...</div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Trending -->
+            <div>
+              <h5 class="fw-bold mb-3 text-dark">Trending</h5>
+              <div class="card border-0 shadow-sm p-3 d-flex flex-column gap-3">
+                
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://api.dicebear.com/7.x/bottts/svg?seed=tegan" class="avatar-sm" alt="">
+                  <div>
+                    <div class="fw-bold text-dark small">@tegan</div>
+                    <div class="text-secondary small">World Peace Builder</div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Morgan" class="avatar-sm" alt="">
+                  <div>
+                    <div class="fw-bold text-dark small">@morgan</div>
+                    <div class="text-secondary small">Super Cool Project</div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://api.dicebear.com/7.x/bottts/svg?seed=kendall" class="avatar-sm" alt="">
+                  <div>
+                    <div class="fw-bold text-dark small">@kendall</div>
+                    <div class="text-secondary small">Life Changing App</div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://api.dicebear.com/7.x/bottts/svg?seed=alex" class="avatar-sm" alt="">
+                  <div>
+                    <div class="fw-bold text-dark small">@alex</div>
+                    <div class="text-secondary small">No Traffic Maker</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
